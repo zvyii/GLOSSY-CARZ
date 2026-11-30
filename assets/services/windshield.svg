@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#14202d"/><stop offset="1" stop-color="#05080c"/></linearGradient>
+<linearGradient id="panel" x2="1" y2="1"><stop stop-color="#eef6fb"/><stop offset=".55" stop-color="#9fb4c4"/><stop offset="1" stop-color="#3c4d5c"/></linearGradient>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#5cc8ff"/><stop offset="1" stop-color="#0a6fb0"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".55" r=".6"><stop stop-color="#1ea5ea" stop-opacity=".35"/><stop offset="1" stop-color="#1ea5ea" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="420" fill="url(#bg)"/>
+<rect width="800" height="420" fill="url(#glow)"/>
+<g opacity=".1" stroke="#cfe6f5" stroke-width="2"><path d="M0 90H800M0 160H800M0 230H800M0 300H800M0 370H800"/><path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420"/></g>
+<rect x="26" y="24" width="748" height="372" rx="22" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+<ellipse cx="400" cy="358" rx="330" ry="14" fill="#1ea5ea" opacity=".18"/>
+
+<path d="M170 330L240 90Q250 62 280 62H520Q550 62 560 90L630 330Z" fill="#0d1620" stroke="#cfe6f5" stroke-width="6"/><path d="M250 300L390 110" stroke="#1ea5ea" stroke-width="6" stroke-linecap="round"/><path d="M300 137.4Q309.0 150 300 155.4Q291.0 150 300 137.4Z" fill="#bfeaff" opacity=".9"/><path d="M360 186Q370 200 360 206Q350 200 360 186Z" fill="#bfeaff" opacity=".9"/><path d="M440 128.8Q448.0 140 440 144.8Q432.0 140 440 128.8Z" fill="#bfeaff" opacity=".9"/><path d="M480 214.6Q491.0 230 480 236.6Q469.0 230 480 214.6Z" fill="#bfeaff" opacity=".9"/><path d="M530 167.4Q539.0 180 530 185.4Q521.0 180 530 167.4Z" fill="#bfeaff" opacity=".9"/><path d="M420 258.8Q428.0 270 420 274.8Q412.0 270 420 258.8Z" fill="#bfeaff" opacity=".9"/><path d="M560 266Q570 280 560 286Q550 280 560 266Z" fill="#bfeaff" opacity=".9"/><path d="M340 250.2Q347.0 260 340 264.2Q333.0 260 340 250.2Z" fill="#bfeaff" opacity=".9"/><path d="M460 88L463.0 97.0L472 100L463.0 103.0L460 112L457.0 103.0L448 100L457.0 97.0Z" fill="#ffffff"/><path d="M240 288L243.0 297.0L252 300L243.0 303.0L240 312L237.0 303.0L228 300L237.0 297.0Z" fill="#ffffff"/><g transform="translate(263.0,352)"><rect width="274.0" height="38" rx="19" fill="#1ea5ea"/><text x="137.0" y="25" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" text-anchor="middle" letter-spacing="1">WINDSHIELD TREATMENT</text></g>
+</svg>
