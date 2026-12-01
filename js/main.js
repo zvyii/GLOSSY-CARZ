@@ -33,6 +33,118 @@
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('in'); }); }
 
+
+  /* ===== Unique text effects ===== */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Wrap every word (and optionally every letter) of an element, keeping <em>, <br> etc.
+  function split(el, letters) {
+    var idx = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          n.nodeValue.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
+            var w = d.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+            if (letters) {
+              Array.from(part).forEach(function (c) {
+                var s = d.createElement('span'); s.className = 'ch'; s.textContent = c;
+                s.style.setProperty('--i', idx++); w.appendChild(s);
+              });
+            } else {
+              var wi = d.createElement('span'); wi.className = 'wi'; wi.textContent = part;
+              wi.style.setProperty('--i', idx++); w.appendChild(wi);
+            }
+            frag.appendChild(w);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') { walk(n); }
+      });
+    })(el);
+    return idx;
+  }
+  if (!reduce) {
+    // 1. Main page title: letters flip up, then a gloss sweep runs over the highlighted word
+    d.querySelectorAll('.hero h1, .page-hero h1').forEach(function (h) {
+      h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+      var n = split(h, true);
+      h.classList.add('tx-c');
+      setTimeout(function () { h.classList.add('done'); }, n * 38 + 1200);
+    });
+
+    // 4. Tagline under logo
+    var tag = d.querySelector('.brand-tag');
+    if (tag) {
+      var txt = tag.textContent, k = 0, grp = d.createElement('span'); tag.textContent = ''; tag.appendChild(grp);
+      Array.from(txt).forEach(function (c) {
+        var s = d.createElement('span'); s.className = 'tl' + (c === ' ' ? ' sp' : '');
+        s.textContent = c === ' ' ? ' ' : c; s.style.setProperty('--i', k++); grp.appendChild(s);
+      });
+      setTimeout(function () { tag.textContent = txt; tag.classList.add('shine'); }, k * 30 + 1200);
+    }
+    // 5. Hero rotating words (type + delete)
+    var rot = d.querySelector('.rot');
+    if (rot) {
+      var words = rot.getAttribute('data-words').split('|'), wi = 0, ci = words[0].length, del = true;
+      rot.parentNode.setAttribute('aria-label', 'Experts in ' + words.join(', '));
+      rot.setAttribute('aria-hidden', 'true');
+      setTimeout(function step() {
+        var w = words[wi];
+        if (del) { ci--; if (ci <= 0) { del = false; wi = (wi + 1) % words.length; } }
+        else { ci++; if (ci >= words[wi].length) { del = true; rot.textContent = words[wi]; return setTimeout(step, 1700); } }
+        rot.textContent = words[wi].slice(0, Math.max(ci, 0)) || '​';
+        setTimeout(step, del ? 40 : 75);
+      }, 2600);
+    }
+    // 6. Count-up numbers (5.0 rating)
+    function countUp(el) {
+      var end = parseFloat(el.textContent), dec = (el.textContent.split('.')[1] || '').length, t0 = null;
+      (function f(ts) { if (!t0) t0 = ts; var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(f); })(performance.now());
+    }
+    // 2. Section headings + card titles: words rise out of a mask on scroll
+    var heads = d.querySelectorAll('.sec-head h2, .spot h2, .cta-band h2, .split h2, .s-card h3, .feat h3');
+    heads.forEach(function (h) {
+      h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+      split(h, false); h.classList.add('tx-w');
+    });
+    // 3. Small labels: scramble then decode into the real text
+    var GLY = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#*+';
+    function decode(el) {
+      var final = el.textContent.replace(/\s+/g, ' ').trim(), len = final.length, frame = 0, total = 26;
+      el.setAttribute('aria-label', final);
+      var box = d.createElement('span'); box.setAttribute('aria-hidden', 'true');
+      el.textContent = ''; el.appendChild(box);
+      (function tick() {
+        var out = '', reveal = Math.floor(len * frame / total);
+        for (var i = 0; i < len; i++) {
+          var c = final[i];
+          if (i < reveal || c === ' ' || c === '·') out += c.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+          else out += '<span class="sc">' + GLY[Math.floor(Math.random() * GLY.length)] + '</span>';
+        }
+        box.innerHTML = out;
+        if (frame++ < total) requestAnimationFrame(function () { setTimeout(tick, 28); });
+        else { box.textContent = final; }
+      })();
+    }
+    var labels = d.querySelectorAll('.eyebrow, .kicker, .spot .badge, .page-hero .eyebrow');
+    labels.forEach(function (l) { l.classList.add('tx-d'); });
+    if ('IntersectionObserver' in window) {
+      var tio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          tio.unobserve(e.target);
+          if (e.target.classList.contains('tx-w')) e.target.classList.add('in'); else decode(e.target);
+        });
+      }, { threshold: 0.3 });
+      heads.forEach(function (h) { tio.observe(h); });
+      labels.forEach(function (l) { tio.observe(l); });
+      var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cio.unobserve(e.target); countUp(e.target); } }); }, { threshold: 0.6 });
+      d.querySelectorAll('.rating-chip .big').forEach(function (n) { cio.observe(n); });
+    } else { heads.forEach(function (h) { h.classList.add('in'); }); }
+  }
+
   /* Year */
   var y = d.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 
