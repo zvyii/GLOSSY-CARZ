@@ -461,3 +461,91 @@ ul{margin:0;padding:0;list-style:none}
 .js .hero h1:not(.tx-c),.js .page-hero h1:not(.tx-c){opacity:0;animation:failsafe 0s linear 2.5s forwards}
 @keyframes failsafe{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.js .hero h1,.js .page-hero h1{opacity:1}.brand-tag .tl{opacity:1;transform:none}.mq-track{animation:none}.rot::after{display:none}}
+
+/* ===== Round 3: language switch, socials, know-more, service pages, Hindi ===== */
+/* Language switch */
+.topstrip .container{justify-content:space-between}
+.lang-sw{display:inline-flex;align-items:center;gap:2px;padding:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;flex:none}
+.lang-sw button{appearance:none;border:0;background:transparent;color:#d7dbe4;font:700 12.5px/1 var(--bd);padding:7px 13px;min-height:30px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.lang-sw button:hover{background:rgba(255,255,255,.16)}
+.lang-sw button[aria-pressed="true"]{background:var(--acc);color:#fff;cursor:default}
+.mn-lang{display:flex;justify-content:center;margin-top:22px}
+.mobile-nav .lang-sw{background:var(--bg);border-color:var(--line)}
+.mobile-nav .lang-sw button{color:var(--ink2);font-size:15px;padding:10px 24px;min-height:42px}
+.mobile-nav .lang-sw button[aria-pressed="true"]{background:var(--acc);color:#fff}
+
+/* Social icons */
+.socials{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.socials .s-label{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#8c92a0;margin-right:4px}
+.soc{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.06);transition:transform .2s,background .2s,border-color .2s,color .2s}
+.soc .ico{width:20px;height:20px}
+.soc:hover{transform:translateY(-3px);color:#fff}
+.soc.fb:hover{background:#1877f2;border-color:#1877f2}
+.soc.ig:hover{background:linear-gradient(45deg,#f9a53b,#e1306c 55%,#833ab4);border-color:transparent}
+.soc.yt:hover{background:#f00;border-color:#f00}
+.socials.on-light .s-label,.mn-soc .s-label{color:var(--muted)}
+.socials.on-light .soc,.mn-soc .soc{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.socials.on-light .soc:hover,.mn-soc .soc:hover{color:#fff}
+.mn-soc{justify-content:center;margin-top:20px}
+.info-soc{margin-top:6px}
+.credit{border-bottom:1px solid var(--acc);padding-bottom:1px}
+.credit:hover{color:var(--acc)}
+
+/* Know more buttons on service cards */
+.s-card .go{display:flex;gap:10px;flex-wrap:wrap}
+.s-card .go .btn{flex:1 1 150px;justify-content:center}
+.s-card .go .km{flex:0 0 auto}
+@media (max-width:480px){.s-card .go .btn,.s-card .go .km{flex:1 1 100%}}
+.more-link{display:inline-flex;align-items:center;font-weight:700;font-size:14.5px;color:var(--acc-d);margin:4px 0 12px}
+.more-link:hover{text-decoration:underline}
+
+/* Service detail pages */
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.svc-layout{display:grid;gap:36px}
+.svc-main{display:grid;gap:26px;min-width:0}
+.svc-photo{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:800/420;background:var(--dark2)}
+.svc-photo img{width:100%;height:100%;object-fit:cover}
+.svc-h{font-size:clamp(30px,7vw,42px)}
+.svc-lead{font-size:18px;color:var(--ink2);line-height:1.7}
+.svc-two{display:grid;gap:18px}
+.svc-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.svc-box.alt{background:var(--acc-l);border-color:#cfe9f8;box-shadow:none}
+.svc-box h3{font-size:25px;margin-bottom:12px}
+.svc-box p{color:var(--ink2)}
+.steps.many{grid-template-columns:1fr}
+.steps.many .step{padding:22px 22px 22px 80px}
+.steps.many .step::before{left:20px;top:20px}
+.svc-note{font-size:14.5px;color:var(--muted);background:var(--bg);border-left:4px solid var(--acc);padding:14px 16px;border-radius:0 10px 10px 0}
+.side-card{background:var(--dark);color:#fff;border-radius:20px;padding:24px;display:grid;gap:12px}
+.side-card h3{font-size:30px}
+.side-card p{color:#c9ccd4;font-size:15px}
+.side-all{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:#9fd8f7;font-weight:700;margin-top:4px}
+.side-all:hover{color:#fff}
+@media (min-width:900px){
+  .svc-layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:48px}
+  .svc-two{grid-template-columns:1fr 1fr}
+  .side-card{position:sticky;top:96px}
+  .steps.many .step{padding:22px 22px 22px 80px}
+}
+
+/* Rotating hero word (swap mode for Hindi) */
+.rot{display:inline-block;transition:opacity .25s,transform .25s}
+.rot.swap-out{opacity:0;transform:translateY(.35em)}
+
+/* ===== Hindi (Devanagari) typography ===== */
+html.lang-hi{--hd:"Hind","Noto Sans Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari","Devanagari Sangam MN",FreeSans,sans-serif;--bd:"Hind","Noto Sans Devanagari","Nirmala UI","Mangal","Kohinoor Devanagari","Devanagari Sangam MN",FreeSans,system-ui,sans-serif}
+html.lang-hi *,html.lang-hi *::before,html.lang-hi *::after{letter-spacing:0!important}
+html.lang-hi h1,html.lang-hi h2,html.lang-hi h3,html.lang-hi h4{text-transform:none;line-height:1.28;font-weight:700}
+html.lang-hi .kicker,html.lang-hi .eyebrow,html.lang-hi .badge,html.lang-hi .tag,html.lang-hi .info-row small,html.lang-hi .socials .s-label,html.lang-hi .brand-tag{text-transform:none}
+html.lang-hi .hero h1,html.lang-hi .page-hero h1{font-size:clamp(32px,8.6vw,58px)}
+html.lang-hi .sec-head h2,html.lang-hi .cta-band h2,html.lang-hi .spot h2,html.lang-hi .svc-h,html.lang-hi .split h2{font-size:clamp(27px,6.4vw,42px)}
+html.lang-hi .s-card h3,html.lang-hi .feat h3,html.lang-hi .step h3,html.lang-hi .svc-box h3{font-size:clamp(20px,4.6vw,25px)}
+html.lang-hi .side-card h3{font-size:25px}
+html.lang-hi .rotator{font-size:clamp(17px,4.8vw,22px);text-transform:none}
+html.lang-hi .rot::after{display:none}
+html.lang-hi .brand-tag{font-size:min(13px,3.5vw);font-weight:700}
+html.lang-hi .mq-row span{font-size:17px;text-transform:none}
+html.lang-hi .tx-w .w{padding:.28em 0 .32em;margin:-.28em 0 -.32em}
+html.lang-hi .btn{font-weight:700}
+html.lang-hi .faq summary{font-weight:700}
+@media (min-width:900px){html.lang-hi .hero h1,html.lang-hi .page-hero h1{font-size:clamp(44px,5vw,64px)}}

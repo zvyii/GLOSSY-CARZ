@@ -15,3 +15,11 @@ Update (2 Dec 2026):
 - App icon / splash screen and favicon rebuilt from the full logo (the old icon showed a cut-off "GC"). New files: assets/img/app-icon-*.png, apple-touch-icon-v2.png, favicon-v2.png, favicon.ico.
 - New photos: Dent & Paint = car being spray painted, Rubbing & Polishing = machine polishing a car. The film-installation photo now sits on the PPF card.
 - If you host on GitHub Pages with a custom domain, keep the CNAME file in the repo when uploading.
+
+
+--- UPDATE: Language switch, social links, service pages ---
+* EN / हिन्दी switch at the top (and in the mobile menu). Choice is remembered.
+  Hindi text lives in js/i18n-hi.js (English -> Hindi dictionary), logic in js/i18n.js.
+* Footer: Facebook, Instagram, YouTube icons + "Design & Development by ZVYII" (zvyii.com).
+* "Know more" on every service opens service-<name>.html (13 detailed pages).
+* Upload ALL files to GitHub (keep CNAME). Reviews stay in original English.

@@ -1,5 +1,8 @@
 (function () {
   'use strict';
+  var T = window.GC_T || function (x) { return x; };
+  (window.GC_ready || function (f) { f(); })(function () {
+  var HI = window.GC_LANG === 'hi';
   var d = document, root = d.documentElement;
   root.classList.add('js');
 
@@ -8,7 +11,7 @@
   function setMenu(open) {
     if (!btn || !menu) return;
     btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.setAttribute('aria-label', open ? T('Close menu') : T('Open menu'));
     menu.classList.toggle('open', open);
     if (open) menu.style.top = Math.max(header.getBoundingClientRect().bottom, 0) + 'px';
     d.body.style.overflow = open ? 'hidden' : '';
@@ -68,26 +71,38 @@
     // 1. Main page title: letters flip up, then a gloss sweep runs over the highlighted word
     d.querySelectorAll('.hero h1, .page-hero h1').forEach(function (h) {
       h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
-      var n = split(h, true);
+      var n = split(h, !HI);
       h.classList.add('tx-c');
       setTimeout(function () { h.classList.add('done'); }, n * 38 + 1200);
     });
 
     // 4. Tagline under logo
     var tag = d.querySelector('.brand-tag');
-    if (tag) {
+    if (tag && HI) { tag.classList.add('shine'); }
+    else if (tag) {
       var txt = tag.textContent, k = 0, grp = d.createElement('span'); tag.textContent = ''; tag.appendChild(grp);
+      var wrd = null;
       Array.from(txt).forEach(function (c) {
         var s = d.createElement('span'); s.className = 'tl' + (c === ' ' ? ' sp' : '');
-        s.textContent = c === ' ' ? ' ' : c; s.style.setProperty('--i', k++); grp.appendChild(s);
+        s.textContent = c === ' ' ? '\u00a0' : c; s.style.setProperty('--i', k++);
+        if (c === ' ') { grp.appendChild(d.createTextNode(' ')); grp.appendChild(s); wrd = null; return; }
+        if (!wrd) { wrd = d.createElement('span'); wrd.style.whiteSpace = 'nowrap'; grp.appendChild(wrd); }
+        wrd.appendChild(s);
       });
       setTimeout(function () { tag.textContent = txt; tag.classList.add('shine'); }, k * 30 + 1200);
     }
     // 5. Hero rotating words (type + delete)
     var rot = d.querySelector('.rot');
-    if (rot) {
+    if (rot && HI) {
+      var hw = rot.getAttribute('data-words').split('|'), hi = 0;
+      rot.parentNode.setAttribute('aria-label', hw.join(', '));
+      setInterval(function () {
+        rot.classList.add('swap-out');
+        setTimeout(function () { hi = (hi + 1) % hw.length; rot.textContent = hw[hi]; rot.classList.remove('swap-out'); }, 280);
+      }, 2200);
+    } else if (rot) {
       var words = rot.getAttribute('data-words').split('|'), wi = 0, ci = words[0].length, del = true;
-      rot.parentNode.setAttribute('aria-label', 'Experts in ' + words.join(', '));
+      rot.parentNode.setAttribute('aria-label', T('Experts in') + ' ' + words.join(', '));
       rot.setAttribute('aria-hidden', 'true');
       setTimeout(function step() {
         var w = words[wi];
@@ -104,7 +119,7 @@
         el.textContent = (end * e).toFixed(dec); if (p < 1) requestAnimationFrame(f); })(performance.now());
     }
     // 2. Section headings + card titles: words rise out of a mask on scroll
-    var heads = d.querySelectorAll('.sec-head h2, .spot h2, .cta-band h2, .split h2, .s-card h3, .feat h3');
+    var heads = d.querySelectorAll('.sec-head h2, .spot h2, .cta-band h2, .split h2, .s-card h3, .feat h3, .svc-h');
     heads.forEach(function (h) {
       h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
       split(h, false); h.classList.add('tx-w');
@@ -129,13 +144,13 @@
       })();
     }
     var labels = d.querySelectorAll('.eyebrow, .kicker, .spot .badge, .page-hero .eyebrow');
-    labels.forEach(function (l) { l.classList.add('tx-d'); });
+    labels.forEach(function (l) { if (!HI) l.classList.add('tx-d'); });
     if ('IntersectionObserver' in window) {
       var tio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
           tio.unobserve(e.target);
-          if (e.target.classList.contains('tx-w')) e.target.classList.add('in'); else decode(e.target);
+          if (e.target.classList.contains('tx-w')) e.target.classList.add('in'); else if (!HI) decode(e.target);
         });
       }, { threshold: 0.3 });
       heads.forEach(function (h) { tio.observe(h); });
@@ -179,4 +194,5 @@
       Array.prototype.forEach.call(form.elements.service.options, function (o) { if (o.value === svc) o.selected = true; });
     }
   }
+  });
 })();
